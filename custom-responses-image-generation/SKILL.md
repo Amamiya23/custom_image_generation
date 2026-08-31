@@ -108,6 +108,28 @@ Treat image generation and editing as long-running operations. A normal request 
 4. If network access is restricted, request the narrowest command approval needed to run the script. Explain that the command calls the user's configured OpenAI-compatible API endpoint.
 5. Report the created image path and key generation settings. Do not include raw response JSON unless debugging is needed.
 
+## Optional Atlas Cloud Provider
+
+For text-to-image generation, users with an Atlas Cloud account can opt into the
+bundled `scripts/generate-atlas-image.py` client. This does not change the
+Responses API workflow above, which remains the default and continues to support
+editing and inpainting.
+
+Set `ATLASCLOUD_API_KEY` in the environment, then run:
+
+```bash
+python3 <skill-dir>/scripts/generate-atlas-image.py \
+  --prompt "A product photo of a matte black ceramic mug on a walnut desk" \
+  --out outputs/mug.jpg
+```
+
+The Atlas client defaults to `black-forest-labs/flux-schnell` and
+`1024*1024`. It submits the billable generation request exactly once, polls the
+prediction endpoint with a bounded number of GET requests, validates the image
+signature, and corrects the output extension when the returned format differs.
+Use `--model` and `--size` only with values supported by the current model
+schema. Atlas support in this skill is limited to text-to-image generation.
+
 For Windows PowerShell, use backticks for line continuation or put the command on one line:
 
 ```powershell

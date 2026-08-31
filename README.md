@@ -17,6 +17,21 @@ https://github.com/Amamiya23/custom_image_generation/tree/main/custom-responses-
 - 跨平台：Linux、macOS、Windows 均可用。
 - 默认复用 Codex 配置和密钥，不要求用户进行二次自定义。
 - 生成过程会持续输出进度提示，避免 Codex 因图片生成较慢而误以为卡住并重复生成。
+- 可选 Atlas Cloud 文生图脚本；原有 Responses API 仍是默认路径，编辑和局部重绘能力不变。
+
+## 可选 Atlas Cloud 文生图
+
+设置 `ATLASCLOUD_API_KEY` 后，可以通过独立脚本调用 Atlas Cloud：
+
+```bash
+python3 custom-responses-image-generation/scripts/generate-atlas-image.py \
+  --prompt "A clean editorial illustration of a city at sunrise" \
+  --out outputs/city.jpg
+```
+
+该脚本默认使用 `black-forest-labs/flux-schnell`，只提交一次计费生成请求，
+随后通过有界 GET 轮询结果，并校验下载文件的真实图片格式。此可选路径当前仅支持
+文生图；图片编辑、局部重绘及默认配置继续使用原有 Responses API 脚本。
 
 
 ## 凭据来源
@@ -51,4 +66,4 @@ node responses-image-generation/scripts/generate-image.mjs \
 
 ## Links
 
-[LinuxDo](https://linux.do/) 
+[LinuxDo](https://linux.do/)
